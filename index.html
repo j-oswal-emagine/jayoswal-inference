@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c1f1c">
+<title>emagine inference · enterprise AI hackathon</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://j-oswal-emagine.github.io/jayoswal-inference/">
+<meta property="og:title" content="emagine inference · enterprise AI hackathon">
+<meta property="og:image" content="https://j-oswal-emagine.github.io/jayoswal-inference/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="emagine inference · enterprise AI hackathon">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="img/title-bg.webp" as="image">
+<style>
+@font-face { font-family:Display; src:url(fonts/Display-Light.ttf) format("truetype"); font-weight:300; font-display:swap; }
+@font-face { font-family:Display; src:url(fonts/Display-Regular.ttf) format("truetype"); font-weight:400; font-display:swap; }
+@font-face { font-family:Display; src:url(fonts/Display-Medium.ttf) format("truetype"); font-weight:500; font-display:swap; }
+:root { --ink:#373c37; --page:#1c1f1c; --ring:0 0 0 1px rgba(255,255,255,.14); --neon:#d4ff52; --pur:#7a2cff; --white:#fff; --pad:clamp(10px,2vw,28px); --bar:56px; }
+* { box-sizing:border-box; margin:0; border-radius:0; }
+html, body { height:100%; overflow:hidden; overscroll-behavior:none; }
+body { height:100dvh; display:grid; grid-template-rows:1fr calc(var(--bar) + env(safe-area-inset-bottom));
+  background:var(--page); color:var(--white); font-family:Display, Arial, Helvetica, sans-serif; font-weight:400;
+  -webkit-tap-highlight-color:transparent; user-select:none; }
+button { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+button:focus-visible { outline:2px solid var(--neon); outline-offset:2px; }
+
+#deck { position:relative; min-height:0; }
+.slide { position:absolute; inset:0; display:grid; grid-template-rows:auto 1fr; padding:var(--pad);
+  padding-left:max(var(--pad), env(safe-area-inset-left)); padding-right:max(var(--pad), env(safe-area-inset-right));
+  opacity:0; visibility:hidden; transition:opacity .35s ease, visibility 0s linear .35s; }
+.slide.on { opacity:1; visibility:visible; transition:opacity .35s ease; }
+.slide header { font-size:clamp(16px,2.2vw,26px); line-height:1; padding-bottom:var(--pad); display:flex; gap:.6em; align-items:baseline; }
+.slide header b { font-weight:400; color:var(--neon); }
+.stage { position:relative; min-height:0; }
+.tile { position:absolute; display:block; background:#2a2e2a; overflow:hidden; border-radius:clamp(8px,1vw,16px);
+  box-shadow:var(--ring), 0 6px 24px rgba(0,0,0,.35); }
+.tile img { display:block; width:100%; height:100%; object-fit:contain; transition:transform .25s ease; }
+@media (hover:hover) { .tile:hover img { transform:scale(1.02); } }
+.ver { position:absolute; right:max(var(--pad), env(safe-area-inset-right)); bottom:2px; z-index:1;
+  font-size:11px; font-weight:300; letter-spacing:.04em; color:rgba(255,255,255,.4); pointer-events:none; }
+
+.title { padding:0; display:block; background:#17112a; overflow:hidden; }
+.title .bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 30%;
+  filter:blur(1px) saturate(1.05); transform:scale(1.04); }
+.title::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.10; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.2' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.title .logo, .title h1 { z-index:2; }
+.title::after { z-index:1; }
+.title.v-fade::before { content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:radial-gradient(ellipse 80% 70% at 0% 100%, rgba(23,17,42,.94) 0%, rgba(23,17,42,.8) 35%, rgba(23,17,42,.35) 60%, transparent 80%); }
+.title .logo { position:absolute; top:clamp(20px,5vw,64px); right:clamp(20px,5vw,64px); width:clamp(90px,14vw,200px); height:auto; }
+.title h1 { position:absolute; left:clamp(20px,5vw,64px); bottom:clamp(20px,6vh,72px); font-weight:400;
+  font-size:clamp(56px,13vw,200px); line-height:.95; letter-spacing:-.01em; }
+.title.v-panel h1 { padding:.22em .3em .3em; max-width:calc(100% - 2 * clamp(20px,5vw,64px));
+  background:rgba(23,17,42,.55); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  border-radius:clamp(16px,2vw,28px); }
+.title h1 span { display:block; }
+.title h1 .neon { color:var(--neon); }
+.title h1 small { display:block; font-size:.28em; letter-spacing:0; margin-top:.5em; }
+@media (orientation:landscape) { .title h1 { font-size:clamp(48px,11vh,200px); } }
+
+.bar { display:grid; grid-template-columns:var(--bar) 1fr auto; align-items:stretch; background:var(--page);
+  border-top:1px solid rgba(255,255,255,.15); padding-bottom:env(safe-area-inset-bottom); }
+.bar button { display:flex; align-items:center; justify-content:center; }
+#prev { font-size:22px; border-right:1px solid rgba(255,255,255,.15); }
+#prev:disabled, #next:disabled { opacity:.25; cursor:default; }
+#dots { display:flex; align-items:center; gap:4px; padding:0 var(--pad); min-width:0; }
+#dots button { flex:1; height:var(--bar); max-width:72px; position:relative; }
+#dots button::after { content:""; position:absolute; left:0; right:0; top:50%; height:3px; background:rgba(255,255,255,.25); }
+#dots button.on::after { background:var(--neon); }
+#next { gap:.75em; padding:0 clamp(14px,2vw,28px); background:var(--neon); color:var(--ink); font-size:clamp(14px,1.6vw,18px);
+  max-width:min(60vw,420px); white-space:nowrap; }
+#next span { overflow:hidden; text-overflow:ellipsis; }
+#next i { font-style:normal; font-size:1.3em; }
+
+#lb { position:fixed; inset:0; z-index:10; background:rgba(16,18,16,.97); display:grid; place-items:center;
+  opacity:0; visibility:hidden; transition:opacity .25s ease, visibility 0s linear .25s; touch-action:none; }
+#lb.on { opacity:1; visibility:visible; transition:opacity .25s ease; }
+#lb img { max-width:calc(100vw - 2 * var(--pad)); max-height:calc(100dvh - 2 * var(--pad)); width:auto; height:auto; object-fit:contain; border-radius:clamp(10px,1.2vw,20px); box-shadow:var(--ring); }
+#lb button { position:absolute; width:var(--bar); height:var(--bar); font-size:26px; background:var(--ink); }
+#lb button:hover { background:var(--neon); color:var(--ink); }
+#lb-close { top:var(--pad); right:var(--pad); }
+#lb-prev { left:var(--pad); top:50%; translate:0 -50%; }
+#lb-next { right:var(--pad); top:50%; translate:0 -50%; }
+@media (max-width:760px) {
+  #lb img { max-height:calc(100dvh - 2 * var(--bar) - 4 * var(--pad)); }
+  #lb-prev, #lb-next { top:auto; bottom:calc(var(--pad) + env(safe-area-inset-bottom)); translate:none; }
+}
+</style>
+</head>
+<body>
+<main id="deck"><section class="slide title v-fade" data-title="emagine inference"><img class="bg" src="img/title-bg.webp" alt=""><img class="logo" src="logo_white.png" alt="emagine"><h1><span>emagine</span><span class="neon">inference</span><small>enterprise AI hackathon</small></h1></section><section class="slide" data-title="01  Hero poster · variant 1"><header><b>01</b>Hero poster · variant 1</header><div class="stage"><button class="tile" data-ar="0.8000" aria-label="Poster A: emagine ignition on lime bars over ink."><img data-src="img/01-hero-poster-variant-1/poster-a-emagine-ignition-on-lime-bars-over-ink-e231.webp" alt="Poster A: emagine ignition on lime bars over ink." width="1080" height="1350" decoding="async"></button><button class="tile" data-ar="0.8000" aria-label="Poster B with the new copy on light glass tiles."><img data-src="img/01-hero-poster-variant-1/poster-b-with-the-new-copy-on-light-glass-tiles-e233.webp" alt="Poster B with the new copy on light glass tiles." width="1080" height="1350" decoding="async"></button><button class="tile" data-ar="0.8000" aria-label="Poster C with the title emagine enference."><img data-src="img/01-hero-poster-variant-1/poster-c-with-the-title-emagine-enference-e235.webp" alt="Poster C with the title emagine enference." width="1080" height="1350" decoding="async"></button></div></section><section class="slide" data-title="02  Hero poster · variant 2"><header><b>02</b>Hero poster · variant 2</header><div class="stage"><button class="tile" data-ar="0.8000" aria-label="Poster B: emagine ignition on light glass tiles with two purple tiles."><img data-src="img/02-hero-poster-variant-2/poster-b-emagine-ignition-on-light-glass-tiles-wi-e239.webp" alt="Poster B: emagine ignition on light glass tiles with two purple tiles." width="1080" height="1350" decoding="async"></button><button class="tile" data-ar="0.8000" aria-label="Poster A with one bar turned electric purple among the lime bars."><img data-src="img/02-hero-poster-variant-2/poster-a-with-one-bar-turned-electric-purple-among-e241.webp" alt="Poster A with one bar turned electric purple among the lime bars." width="1080" height="1350" decoding="async"></button><button class="tile" data-ar="0.8000" aria-label="Poster C with the title emagine enference."><img data-src="img/02-hero-poster-variant-2/poster-c-with-the-title-emagine-enference-e243.webp" alt="Poster C with the title emagine enference." width="1080" height="1350" decoding="async"></button></div></section><section class="slide" data-title="03  Hero poster · variant 3"><header><b>03</b>Hero poster · variant 3</header><div class="stage"><button class="tile" data-ar="0.8000" aria-label="Poster F with lime and purple bands swapped."><img data-src="img/03-hero-poster-variant-3/poster-f-with-lime-and-purple-bands-swapped-e247.webp" alt="Poster F with lime and purple bands swapped." width="1080" height="1350" decoding="async"></button><button class="tile" data-ar="0.8000" aria-label="Poster G with the title emagine enference."><img data-src="img/03-hero-poster-variant-3/poster-g-with-the-title-emagine-enference-e249.webp" alt="Poster G with the title emagine enference." width="1080" height="1350" decoding="async"></button><button class="tile" data-ar="0.8000" aria-label="Poster H on the 03-H background: lime, purple and blue side steps on dark ink, emagine inference."><img data-src="img/03-hero-poster-variant-3/poster-h-on-the-03-h-background-lime-purple-and-e251.webp" alt="Poster H on the 03-H background: lime, purple and blue side steps on dark ink, emagine inference." width="1080" height="1350" decoding="async"></button><button class="tile" data-ar="0.8000" aria-label="Poster H with reversed colours: blue at the edge, purple, then lime at the step tips, emagine inference."><img data-src="img/03-hero-poster-variant-3/poster-h-with-reversed-colours-blue-at-the-edge-e253.webp" alt="Poster H with reversed colours: blue at the edge, purple, then lime at the step tips, emagine inference." width="1080" height="1350" decoding="async"></button></div></section><section class="slide" data-title="04  Themes"><header><b>04</b>Themes</header><div class="stage"><button class="tile" data-ar="0.8000" aria-label="Master poster with a fan of ink-to-lime petals from the top, emagine inference title."><img data-src="img/04-hero-poster-variant-4/master-poster-with-a-fan-of-ink-to-lime-petals-fro-e257.webp" alt="Master poster with a fan of ink-to-lime petals from the top, emagine inference title." width="1080" height="1350" decoding="async"></button><button class="tile" data-ar="0.8000" aria-label="Master poster with a fan of purple petals."><img data-src="img/04-hero-poster-variant-4/master-poster-with-a-fan-of-purple-petals-e259.webp" alt="Master poster with a fan of purple petals." width="1080" height="1350" decoding="async"></button><button class="tile" data-ar="0.8000" aria-label="Master poster with alternating lime and purple petals."><img data-src="img/04-hero-poster-variant-4/master-poster-with-alternating-lime-and-purple-pet-e261.webp" alt="Master poster with alternating lime and purple petals." width="1080" height="1350" decoding="async"></button><button class="tile" data-ar="0.8000" aria-label="Master poster, mostly lime petals with purple, titled emagine enference."><img data-src="img/04-hero-poster-variant-4/master-poster-mostly-lime-petals-with-purple-tit-e263.webp" alt="Master poster, mostly lime petals with purple, titled emagine enference." width="1080" height="1350" decoding="async"></button></div></section><section class="slide" data-title="05  Builder pass"><header><b>05</b>Builder pass</header><div class="stage"><button class="tile" data-ar="1.0769" aria-label="Builder pass on a lanyard: card with lime bars behind a 4:5 photo, Jay Oswal, emagine, senior technical developer, builder E1001."><img data-src="img/05-builder-pass/builder-pass-on-a-lanyard-card-with-lime-bars-beh-e267.webp" alt="Builder pass on a lanyard: card with lime bars behind a 4:5 photo, Jay Oswal, emagine, senior technical developer, builder E1001." width="1400" height="1300" decoding="async"></button><button class="tile" data-ar="1.0769" aria-label="Builder pass on a lanyard: dark card with emagine stripes behind the photo, builder E1001."><img data-src="img/05-builder-pass/builder-pass-on-a-lanyard-dark-card-with-emagine-e269.webp" alt="Builder pass on a lanyard: dark card with emagine stripes behind the photo, builder E1001." width="1400" height="1300" decoding="async"></button><button class="tile" data-ar="1.0769" aria-label="Builder pass on a lanyard: off-white card with a lime and ink duotone photo, student version, builder S1001."><img data-src="img/05-builder-pass/builder-pass-on-a-lanyard-off-white-card-with-a-l-e271.webp" alt="Builder pass on a lanyard: off-white card with a lime and ink duotone photo, student version, builder S1001." width="1400" height="1300" decoding="async"></button><button class="tile" data-ar="1.0769" aria-label="Builder pass 3 with the original colour photo."><img data-src="img/05-builder-pass/builder-pass-3-with-the-original-colour-photo-e273.webp" alt="Builder pass 3 with the original colour photo." width="1400" height="1300" decoding="async"></button><button class="tile" data-ar="1.0769" aria-label="Builder pass 3 with a black and white photo."><img data-src="img/05-builder-pass/builder-pass-3-with-a-black-and-white-photo-e275.webp" alt="Builder pass 3 with a black and white photo." width="1400" height="1300" decoding="async"></button><button class="tile" data-ar="1.0769" aria-label="Builder pass 3 with the photo mapped to the palette: ink shadows, purple mid-tones, lime highlights."><img data-src="img/05-builder-pass/builder-pass-3-with-the-photo-mapped-to-the-palett-e277.webp" alt="Builder pass 3 with the photo mapped to the palette: ink shadows, purple mid-tones, lime highlights." width="1400" height="1300" decoding="async"></button></div></section><section class="slide" data-title="06  Judges, mentors"><header><b>06</b>Judges, mentors</header><div class="stage"><button class="tile" data-ar="0.8000" aria-label="Meet the judges poster with three judge cards on lime stepped bars."><img data-src="img/06-judges-mentors/meet-the-judges-poster-with-three-judge-cards-on-l-e280.webp" alt="Meet the judges poster with three judge cards on lime stepped bars." width="1080" height="1350" decoding="async"></button><button class="tile" data-ar="0.8000" aria-label="Meet the mentors poster with four mentor cards on purple stepped bars."><img data-src="img/06-judges-mentors/meet-the-mentors-poster-with-four-mentor-cards-on-e282.webp" alt="Meet the mentors poster with four mentor cards on purple stepped bars." width="1080" height="1350" decoding="async"></button><button class="tile" data-ar="1.0000" aria-label="Square single judge card with lime pattern, cutout photo and name label."><img data-src="img/06-judges-mentors/square-single-judge-card-with-lime-pattern-cutout-e284.webp" alt="Square single judge card with lime pattern, cutout photo and name label." width="1080" height="1080" decoding="async"></button><button class="tile" data-ar="1.0000" aria-label="Square single mentor card with lilac and purple pattern."><img data-src="img/06-judges-mentors/square-single-mentor-card-with-lilac-and-purple-pa-e286.webp" alt="Square single mentor card with lilac and purple pattern." width="1080" height="1080" decoding="async"></button><button class="tile" data-ar="0.5625" aria-label="Vertical story: meet your judge, on ink with lime."><img data-src="img/06-judges-mentors/vertical-story-meet-your-judge-on-ink-with-lime-e288.webp" alt="Vertical story: meet your judge, on ink with lime." width="1080" height="1920" decoding="async"></button><button class="tile" data-ar="0.5625" aria-label="Vertical story: meet your mentor, on deep violet with lilac."><img data-src="img/06-judges-mentors/vertical-story-meet-your-mentor-on-deep-violet-w-e290.webp" alt="Vertical story: meet your mentor, on deep violet with lilac." width="1080" height="1920" decoding="async"></button><button class="tile" data-ar="0.8000" aria-label="Light mode meet the judges poster: off-white page, ink bars on lime cards, purple accent."><img data-src="img/06-judges-mentors/light-mode-meet-the-judges-poster-off-white-page-e292.webp" alt="Light mode meet the judges poster: off-white page, ink bars on lime cards, purple accent." width="1080" height="1350" decoding="async"></button><button class="tile" data-ar="0.5625" aria-label="Light mode vertical story: meet your judge on off-white."><img data-src="img/06-judges-mentors/light-mode-vertical-story-meet-your-judge-on-off-e294.webp" alt="Light mode vertical story: meet your judge on off-white." width="1080" height="1920" decoding="async"></button><button class="tile" data-ar="0.8000" aria-label="Meet the judges, three cards on the lime Noise Resolves pixels."><img data-src="img/06-judges-mentors/meet-the-judges-three-cards-on-the-lime-noise-res-e296.webp" alt="Meet the judges, three cards on the lime Noise Resolves pixels." width="1080" height="1350" decoding="async"></button><button class="tile" data-ar="0.8000" aria-label="Meet the mentors, four cards on the purple and blue Noise Resolves pixels."><img data-src="img/06-judges-mentors/meet-the-mentors-four-cards-on-the-purple-and-blu-e298.webp" alt="Meet the mentors, four cards on the purple and blue Noise Resolves pixels." width="1080" height="1350" decoding="async"></button><button class="tile" data-ar="1.0000" aria-label="Judge card on the lime Noise Resolves pixel background."><img data-src="img/06-judges-mentors/judge-card-on-the-lime-noise-resolves-pixel-backgr-e300.webp" alt="Judge card on the lime Noise Resolves pixel background." width="1080" height="1080" decoding="async"></button><button class="tile" data-ar="1.0000" aria-label="Mentor card on the purple and blue Noise Resolves pixel background."><img data-src="img/06-judges-mentors/mentor-card-on-the-purple-and-blue-noise-resolves-e302.webp" alt="Mentor card on the purple and blue Noise Resolves pixel background." width="1080" height="1080" decoding="async"></button><button class="tile" data-ar="0.5625" aria-label="Vertical story: meet your judge on lime Noise Resolves pixels."><img data-src="img/06-judges-mentors/vertical-story-meet-your-judge-on-lime-noise-reso-e304.webp" alt="Vertical story: meet your judge on lime Noise Resolves pixels." width="1080" height="1920" decoding="async"></button><button class="tile" data-ar="0.5625" aria-label="Vertical story: meet your mentor on purple Noise Resolves pixels."><img data-src="img/06-judges-mentors/vertical-story-meet-your-mentor-on-purple-noise-r-e306.webp" alt="Vertical story: meet your mentor on purple Noise Resolves pixels." width="1080" height="1920" decoding="async"></button></div></section><section class="slide" data-title="07  Certificates"><header><b>07</b>Certificates</header><div class="stage"><button class="tile" data-ar="1.4147" aria-label="Winner certificate with lime supergraphic bars on an ink panel, 1st place purple tag."><img data-src="img/07-certificates/winner-certificate-with-lime-supergraphic-bars-on-e309.webp" alt="Winner certificate with lime supergraphic bars on an ink panel, 1st place purple tag." width="1600" height="1131" decoding="async"></button></div></section><section class="slide" data-title="08  Big cheque"><header><b>08</b>Big cheque</header><div class="stage"><button class="tile" data-ar="2.2222" aria-label="Big prize cheque with a band of supergraphic bars, team name and a lime amount box."><img data-src="img/08-big-cheque/big-prize-cheque-with-a-band-of-supergraphic-bars-e312.webp" alt="Big prize cheque with a band of supergraphic bars, team name and a lime amount box." width="1600" height="720" decoding="async"></button></div></section><section class="slide" data-title="09  Standee"><header><b>09</b>Standee</header><div class="stage"><button class="tile" data-ar="1.3333" aria-label="Mockup of the roll-up standee in a hotel lobby entrance beside glass doors and a planter, with floor reflection."><img data-src="img/09-standee/mockup-of-the-roll-up-standee-in-a-hotel-lobby-ent-e316.webp" alt="Mockup of the roll-up standee in a hotel lobby entrance beside glass doors and a planter, with floor reflection." width="1600" height="1200" decoding="async"></button><button class="tile" data-ar="0.4000" aria-label="Roll-up standee artwork in the H style: lime, purple and blue steps on ink with emagine inference title and a hackathon this way tag."><img data-src="img/09-standee/roll-up-standee-artwork-in-the-h-style-lime-purp-e318.webp" alt="Roll-up standee artwork in the H style: lime, purple and blue steps on ink with emagine inference title and a hackathon this way tag." width="800" height="2000" decoding="async"></button><button class="tile" data-ar="0.4000" aria-label="Standee artwork on the 04-A lime bars over ink."><img data-src="img/09-standee/standee-artwork-on-the-04-a-lime-bars-over-ink-e320.webp" alt="Standee artwork on the 04-A lime bars over ink." width="800" height="2000" decoding="async"></button><button class="tile" data-ar="0.4000" aria-label="Standee artwork on the light glass tiles with lime glow, inference in purple."><img data-src="img/09-standee/standee-artwork-on-the-light-glass-tiles-with-lime-e322.webp" alt="Standee artwork on the light glass tiles with lime glow, inference in purple." width="800" height="2000" decoding="async"></button><button class="tile" data-ar="0.4000" aria-label="Standee artwork on the Noise Resolves pixel background."><img data-src="img/09-standee/standee-artwork-on-the-noise-resolves-pixel-backgr-e324.webp" alt="Standee artwork on the Noise Resolves pixel background." width="800" height="2000" decoding="async"></button><button class="tile" data-ar="0.4000" aria-label="Standee artwork on lime and purple side steps over ink, from 03-M."><img data-src="img/09-standee/standee-artwork-on-lime-and-purple-side-steps-over-e326.webp" alt="Standee artwork on lime and purple side steps over ink, from 03-M." width="800" height="2000" decoding="async"></button></div><small class="ver">v3 · 660a5fd · 2026-12-22</small></section></main>
+<nav class="bar">
+<button id="prev" aria-label="Previous">&#8592;</button>
+<div id="dots"></div>
+<button id="next"><span></span><i>&#8594;</i></button>
+</nav>
+<div id="lb" role="dialog" aria-modal="true">
+<img alt="">
+<button id="lb-close" aria-label="Close">&#215;</button>
+<button id="lb-prev" aria-label="Previous image">&#8592;</button>
+<button id="lb-next" aria-label="Next image">&#8594;</button>
+</div>
+<script>
+(() => {
+  const slides = [...document.querySelectorAll(".slide")];
+  const dots = document.getElementById("dots"), prev = document.getElementById("prev"), next = document.getElementById("next");
+  const lb = document.getElementById("lb"), lbImg = lb.querySelector("img");
+  let cur = -1, lbTiles = [], lbIdx = 0;
+
+  // Fit tiles into the stage as justified rows; pick the row count that shows the most image area.
+  function layout(stage) {
+    const tiles = [...stage.children], a = tiles.map(t => +t.dataset.ar), n = a.length;
+    const W = stage.clientWidth, H = stage.clientHeight, g = Math.max(6, Math.min(16, W / 80));
+    if (!W || !H) return;
+    let best = null;
+    for (let r = 1; r <= n; r++) {
+      const rows = partition(a, r);
+      const hs = rows.map(row => (W - g * (row.length - 1)) / row.reduce((s, x) => s + x, 0));
+      const s = Math.min(1, (H - g * (r - 1)) / hs.reduce((s, x) => s + x, 0));
+      const area = rows.reduce((acc, row, i) => acc + row.reduce((t, x) => t + x, 0) * (hs[i] * s) ** 2, 0);
+      if (!best || area > best.area) best = { rows, hs: hs.map(h => h * s), area };
+    }
+    const total = best.hs.reduce((s, x) => s + x, 0) + g * (best.rows.length - 1);
+    let y = (H - total) / 2, k = 0;
+    best.rows.forEach((row, i) => {
+      const h = best.hs[i], rw = row.reduce((s, x) => s + x * h, 0) + g * (row.length - 1);
+      let x = (W - rw) / 2;
+      row.forEach(ar => {
+        const st = tiles[k++].style;
+        st.left = x + "px"; st.top = y + "px"; st.width = ar * h + "px"; st.height = h + "px";
+        x += ar * h + g;
+      });
+      y += h + g;
+    });
+  }
+
+  // Split a in order into r rows, minimising the widest row (aspect-ratio sum).
+  function partition(a, r) {
+    const n = a.length, pre = [0];
+    a.forEach(x => pre.push(pre.at(-1) + x));
+    const cost = Array.from({ length: r + 1 }, () => Array(n + 1).fill(Infinity)), cut = cost.map(row => row.map(() => 0));
+    cost[0][0] = 0;
+    for (let k = 1; k <= r; k++)
+      for (let i = k; i <= n; i++)
+        for (let j = k - 1; j < i; j++) {
+          const c = Math.max(cost[k - 1][j], pre[i] - pre[j]);
+          if (c < cost[k][i]) { cost[k][i] = c; cut[k][i] = j; }
+        }
+    const rows = [];
+    for (let k = r, i = n; k > 0; k--) { const j = cut[k][i]; rows.unshift(a.slice(j, i)); i = j; }
+    return rows;
+  }
+
+  slides.forEach((s, i) => {
+    const d = document.createElement("button");
+    d.setAttribute("aria-label", s.dataset.title);
+    d.onclick = () => go(i);
+    dots.appendChild(d);
+  });
+
+  function go(i) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    if (i === cur) return;
+    slides[cur]?.classList.remove("on");
+    dots.children[cur]?.classList.remove("on");
+    cur = i;
+    slides[i].classList.add("on");
+    dots.children[i].classList.add("on");
+    const st = slides[i].querySelector(".stage");
+    if (st) layout(st);
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+    next.querySelector("span").textContent = slides[i + 1]?.dataset.title ?? "";
+    history.replaceState(null, "", "#" + i);
+    [slides[i], slides[i + 1]].forEach(s => s?.querySelectorAll("img[data-src]").forEach(img => {
+      img.src = img.dataset.src; img.removeAttribute("data-src");
+    }));
+  }
+
+  function openLb(tiles, i) { lbTiles = tiles; showLb(i); lb.classList.add("on"); }
+  function showLb(i) {
+    lbIdx = (i + lbTiles.length) % lbTiles.length;
+    const src = lbTiles[lbIdx].querySelector("img");
+    lbImg.src = src.src; lbImg.alt = src.alt;
+    lb.querySelectorAll("#lb-prev,#lb-next").forEach(b => b.hidden = lbTiles.length < 2);
+  }
+  const closeLb = () => lb.classList.remove("on");
+
+  document.querySelectorAll(".stage").forEach(stage => {
+    const tiles = [...stage.children];
+    tiles.forEach((t, i) => t.onclick = () => openLb(tiles, i));
+  });
+  prev.onclick = () => go(cur - 1);
+  next.onclick = () => go(cur + 1);
+  document.getElementById("lb-close").onclick = closeLb;
+  document.getElementById("lb-prev").onclick = e => { e.stopPropagation(); showLb(lbIdx - 1); };
+  document.getElementById("lb-next").onclick = e => { e.stopPropagation(); showLb(lbIdx + 1); };
+  lb.onclick = e => { if (e.target === lb || e.target === lbImg) closeLb(); };
+
+  addEventListener("keydown", e => {
+    const open = lb.classList.contains("on");
+    if (e.key === "Escape" && open) closeLb();
+    else if (e.key === "ArrowRight" || e.key === "PageDown" || (e.key === " " && !open)) open ? showLb(lbIdx + 1) : go(cur + 1);
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") open ? showLb(lbIdx - 1) : go(cur - 1);
+    else return;
+    e.preventDefault();
+  });
+
+  let sx = 0, sy = 0;
+  addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  addEventListener("touchend", e => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) return;
+    const step = dx < 0 ? 1 : -1;
+    lb.classList.contains("on") ? showLb(lbIdx + step) : go(cur + step);
+  });
+
+  addEventListener("resize", () => { const st = slides[cur].querySelector(".stage"); if (st) layout(st); });
+  addEventListener("hashchange", () => go(parseInt(location.hash.slice(1)) || 0));
+  go(parseInt(location.hash.slice(1)) || 0);
+})();
+</script>
+</body>
+</html>
